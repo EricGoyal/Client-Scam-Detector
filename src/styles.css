@@ -1,4 +1,4 @@
-@import "tailwindcss" source(none);
+@import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
 
@@ -100,7 +100,11 @@
 
 @layer utilities {
   .bg-hero { background: var(--gradient-hero); }
-  .bg-warning-gradient { background: var(--gradient-warning); }
+  .bg-warning-gradient {
+    background: var(--gradient-warning);
+    color: rgb(255, 255, 255);
+    line-height: 110px;
+}
   .shadow-glow { box-shadow: var(--shadow-glow); }
   .shadow-elegant { box-shadow: var(--shadow-elegant); }
   .grid-noise {
@@ -109,4 +113,17 @@
       linear-gradient(90deg, oklch(1 0 0 / 0.03) 1px, transparent 1px);
     background-size: 40px 40px;
   }
+}
+
+
+@media (max-width: 768px){
+.bg-warning-gradient {
+    line-height: 75px;
+}
+}
+
+@media (min-width: 768px) and (max-width: 1024px){
+.bg-warning-gradient {
+    line-height: 110px;
+}
 }

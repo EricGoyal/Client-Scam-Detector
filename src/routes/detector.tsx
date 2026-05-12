@@ -14,13 +14,14 @@ export const Route = createFileRoute("/detector")({
 });
 
 const empty: ClientInput = {
-  name: "", email: "", company: "", website: "", country: "",
-  budget: "", message: "", paymentMethod: "", timeline: "",
+  name: "", email: "", phoneNumber: "", company: "", website: "", country: "",
+  budget: "", message: "", paymentMethod: "", timeline: "", projectDuration: "",
 };
 
 const sample: ClientInput = {
   name: "Mr. James Walker",
   email: "jameswalker22987@gmail.com",
+  phoneNumber: "(123) 456-7890",
   company: "",
   website: "",
   country: "United Kingdom",
@@ -29,6 +30,7 @@ const sample: ClientInput = {
     "hello dear, i hope this email finds you well. i need you to design website for my project. it is urgent and need it asap. i will pay you via cashier check. my agent will pick it up. god bless you.",
   paymentMethod: "Cashier check",
   timeline: "24 hours",
+  projectDuration: "1 year",
 };
 
 function DetectorPage() {
@@ -67,6 +69,8 @@ function DetectorPage() {
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Client name" value={input.name} onChange={update("name")} placeholder="John Doe" />
             <Field label="Email" value={input.email} onChange={update("email")} placeholder="john@company.com" />
+            <Field label="Phone Number" value={input.phoneNumber} onChange={update("phoneNumber")} placeholder="(123) 456-7890" />
+            <Field label="Project Duration" value={input.projectDuration} onChange={update("projectDuration")} placeholder="1 year" />
             <Field label="Company" value={input.company} onChange={update("company")} placeholder="Acme Inc." />
             <Field label="Website" value={input.website} onChange={update("website")} placeholder="acme.com" />
             <Field label="Country" value={input.country} onChange={update("country")} placeholder="United States" />
